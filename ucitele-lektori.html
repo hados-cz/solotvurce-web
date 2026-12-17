@@ -178,6 +178,19 @@
     .a-stamp b { font-family: var(--disp); font-weight: 700; font-size: 2.2rem; line-height: .9; }
     .a-stamp small { font-size: .6rem; letter-spacing: 1px; text-transform: uppercase; margin-top: 6px; font-weight: 800; line-height: 1.3; }
     @media (max-width: 1080px) { .a-stamp { position: static; margin: 0 auto 22px; width: 100px; height: 100px; } .a-stamp b { font-size: 1.8rem; } }
+    /* Visačka „ze šablon“: papírová karta s dírkou a provázkem, mátový soutiskový stín */
+    .tag-wrap { display: flex; justify-content: center; margin: -6px 0 52px; }
+    .sablony-tag { position: relative; display: block; max-width: 540px; padding: 20px 28px 20px 66px; background: var(--paper); color: var(--ink); border: 2px solid var(--ink); box-shadow: 8px 8px 0 var(--s2); text-align: left; text-decoration: none; transform: rotate(-1.5deg); transition: transform .2s ease, box-shadow .2s ease; }
+    .sablony-tag:hover { transform: rotate(0deg) translate(-2px,-2px); box-shadow: 10px 10px 0 var(--s2); }
+    .sablony-tag::before { content: ""; position: absolute; left: 24px; top: 50%; width: 16px; height: 16px; margin-top: -8px; border-radius: 50%; border: 2px solid var(--ink); background: var(--bg); }
+    .sablony-tag::after { content: ""; position: absolute; left: -34px; top: 50%; width: 66px; height: 2px; margin-top: -1px; background: var(--text-mut); transform: rotate(-24deg); transform-origin: right center; }
+    .sablony-tag .t-main { display: block; font-family: var(--disp); font-weight: 600; font-size: clamp(1.45rem, 3.6vw, 1.95rem); line-height: 1.15; letter-spacing: -.02em; text-wrap: balance; }
+    .sablony-tag .t-sub { display: block; margin-top: 8px; font-size: .98rem; line-height: 1.5; color: var(--paper-mut); }
+    .sablony-tag .t-sub > span { display: block; text-wrap: pretty; }
+    .sablony-tag .t-link { display: inline-block; margin-top: 10px; font-weight: 800; font-size: .95rem; border-bottom: 2px solid var(--yellow-dark); }
+    #sablony { scroll-margin-top: 96px; }
+    @media (max-width: 560px) { .sablony-tag { padding: 18px 20px 18px 54px; transform: rotate(-1deg); } .sablony-tag::before { left: 19px; } .sablony-tag::after { display: none; } }
+    @media (prefers-reduced-motion: reduce) { .sablony-tag, .sablony-tag:hover { transition: none; } }
     .a-strip { display: grid; grid-template-columns: 1.3fr 1fr 1.2fr 1fr; border-top: 2px solid var(--text); border-bottom: 2px solid var(--text); text-align: left; max-width: 1120px; margin: 0 auto; }
     .a-strip > div { padding: 16px 22px 18px; border-left: 1px solid var(--line); }
     .a-strip > div:first-child { border-left: 0; padding-left: 0; }
@@ -357,6 +370,13 @@
       <a href="#temata" class="btn-primary" data-umami-event="skoleni-klik" data-umami-event-misto="hero">Co si vytvoříte ↓</a>
       <a href="#postup" class="btn-ghost">Jak školení probíhá</a>
     </div>
+    <div class="tag-wrap">
+      <a href="#sablony" class="sablony-tag" data-umami-event="skoleni-klik" data-umami-event-misto="sablony-visacka">
+        <span class="t-main">Jde zaplatit ze&nbsp;šablon.</span>
+        <span class="t-sub"><span>Šablony OP&nbsp;JAK: Každý účastník musí mít dohromady aspoň 8&nbsp;hodin po&nbsp;45&nbsp;minutách.</span> <span>Osvědčení vystavíme&nbsp;my.</span></span>
+        <span class="t-link">Jaké jsou podmínky ↓</span>
+      </a>
+    </div>
   </div>
   <dl class="a-strip">
     <div><dt>Pro koho</dt><dd>Učitelé a&nbsp;lektoři</dd></div>
@@ -473,6 +493,7 @@
       <div class="faq-item"><div class="faq-q"><span class="q"></span> Musíme už něco umět?</div><p class="faq-a">Ne. Začínáme od&nbsp;nuly a&nbsp;tempo přizpůsobíme.</p></div>
       <div class="faq-item"><div class="faq-q"><span class="q"></span> Je to v&nbsp;pořádku s&nbsp;GDPR?</div><p class="faq-a">Ano, když se to dělá správně. Do&nbsp;AI jdou podklady bez jmen žáků a&nbsp;jen to, co je k&nbsp;úkolu potřeba. Na&nbsp;školení ukážeme, jak na&nbsp;to.</p></div>
       <div class="faq-item"><div class="faq-q"><span class="q"></span> Co potřebujeme za techniku?</div><p class="faq-a">Na&nbsp;předváděčku projektor a&nbsp;připojení k&nbsp;internetu. Na&nbsp;workshop má každý vlastní notebook, online stačí kamera a&nbsp;mikrofon. Co je potřeba nainstalovat, pošleme předem.</p></div>
+      <div class="faq-item" id="sablony"><div class="faq-q"><span class="q"></span> Jde školení zaplatit ze&nbsp;šablon?</div><p class="faq-a">Ano, pokud má vaše škola projekt v&nbsp;Šablonách II z&nbsp;OP&nbsp;JAK. Umělá inteligence patří mezi témata šablony „Vzdělávání pracovníků ve&nbsp;vzdělávání“ a&nbsp;kurz nemusí být akreditovaný. Každý účastník musí absolvovat celkem aspoň 8&nbsp;hodin po&nbsp;45&nbsp;minutách, tedy 6&nbsp;hodin čistého času. Jeden půldenní workshop na&nbsp;to nestačí, dva nebo série setkání ano. Hodiny z&nbsp;kratších akcí se&nbsp;dají sčítat s&nbsp;jiným vzděláváním. Osvědčení vám vystavíme se všemi&nbsp;náležitostmi.</p></div>
       <div class="faq-item"><div class="faq-q"><span class="q"></span> Kolik to stojí?</div><p class="faq-a"><strong>Předváděčka od&nbsp;7&nbsp;900&nbsp;Kč, půldenní workshop od&nbsp;24&nbsp;900&nbsp;Kč.</strong> Cena je za&nbsp;celou skupinu, ne za&nbsp;osobu, a&nbsp;je stejná naživo i&nbsp;online. Naživo k&nbsp;ní přičítáme cestovné. Nejsme plátci DPH, takže je konečná. U&nbsp;série setkání pošleme cenu v&nbsp;nabídce předem.</p></div>
       <div class="faq-item"><div class="faq-q"><span class="q"></span> Zajímá to jen mě, ne celou sborovnu. Co pro mě máte?</div><p class="faq-a">Online kurz <a href="/">AI pro sólotvůrce</a>, kterým projdete vlastním tempem. Nebo se přijďte podívat na&nbsp;<a href="/ukazkova-hodina">ukázkovou hodinu vajbování</a>.</p></div>
     </div>
